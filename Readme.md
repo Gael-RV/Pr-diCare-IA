@@ -59,10 +59,21 @@ L'application accepte les documents médicaux aux formats :
 
 Le backend utilise des outils de traitement documentaire pour extraire les informations disponibles.
 
-**Technologies utilisées :**
+### 3.Technologies utilisées
 
-- **PyMuPDF** : traitement et extraction du texte des fichiers PDF.
-- **Tesseract OCR** : reconnaissance optique de caractères pour les images et les documents numérisés.
+| Partie | Technologies |
+|---|---|
+| Frontend | Angular, TypeScript, HTML, CSS |
+| Backend | Python, FastAPI |
+| Base de données | PostgreSQL |
+| ORM | SQLAlchemy |
+| Manipulation des données | Pandas, NumPy |
+| Visualisation des données | Matplotlib |
+| Machine Learning | Scikit-learn |
+| Traitement documentaire | PyMuPDF |
+| OCR | Tesseract |
+| Sérialisation du modèle | Joblib |
+
 
 Les informations non détectées peuvent être renseignées manuellement par l'utilisateur.
 
@@ -118,7 +129,15 @@ La régression logistique est un algorithme d'apprentissage supervisé adapté a
 
 Elle estime la probabilité qu'une observation appartienne à chacune des deux classes.
 
-### Prétraitement des données
+### Exploration et préparation des données
+
+Le projet utilise plusieurs bibliothèques Python pour explorer, préparer et analyser le dataset avant l'entraînement du modèle.
+
+- **Pandas** : chargement, exploration, nettoyage et manipulation des données.
+- **NumPy** : opérations numériques et manipulation des tableaux de données.
+- **Matplotlib** : création de graphiques pour visualiser et explorer les caractéristiques du dataset.
+
+### Prétraitement et entraînement
 
 Le pipeline de Machine Learning utilise :
 
@@ -128,7 +147,6 @@ Le pipeline de Machine Learning utilise :
 - `LogisticRegression` pour effectuer la classification.
 
 Le jeu de données est séparé en ensembles d'entraînement et de test avec une stratification des classes.
-
 ### Évaluation du modèle
 
 Résultats obtenus lors de l'évaluation du modèle :
