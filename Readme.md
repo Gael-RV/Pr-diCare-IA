@@ -1,4 +1,4 @@
-# 🩺 PrédiCare IA
+#  PrédiCare IA
 
 **Outil intelligent d'analyse de documents médicaux et d'estimation statistique du statut diabétique.**
 
@@ -10,7 +10,7 @@
 
 ---
 
-## 📌 Présentation du projet
+##  Présentation du projet
 
 **PrédiCare IA** est une application web qui permet d'obtenir une estimation statistique du statut diabétique d'une personne à partir de plusieurs informations médicales et démographiques.
 
@@ -23,7 +23,7 @@ Les informations extraites peuvent être complétées ou corrigées avant leur v
 
 Le projet combine ainsi le développement web, le traitement documentaire, la gestion des données et l'apprentissage automatique.
 
-### 🎯 Objectifs
+###  Objectifs
 
 - Développer une application web complète autour d'un cas d'utilisation lié au diabète.
 - Exploiter un dataset médical structuré pour entraîner un modèle de classification.
@@ -34,7 +34,7 @@ Le projet combine ainsi le développement web, le traitement documentaire, la ge
 
 ---
 
-## ⚙️ Fonctionnalités principales
+##  Fonctionnalités principales
 
 ### 1. Saisie des informations
 
@@ -95,7 +95,7 @@ L'application permet notamment :
 
 ---
 
-## 🧠 Machine Learning
+## Machine Learning
 
 ### Type de problème
 
@@ -166,7 +166,7 @@ Le backend charge ce modèle pour effectuer les estimations.
 
 ---
 
-## 📊 Dataset
+##  Dataset
 
 ### Dataset original
 
@@ -226,7 +226,7 @@ La page Hugging Face de la source utilisée ne présente pas de licence claireme
 
 ---
 
-## 🏗️ Architecture du projet
+## Architecture du projet
 
 PrédiCare IA repose sur une architecture composée de trois parties principales :
 
@@ -275,7 +275,7 @@ PrédiCare IA repose sur une architecture composée de trois parties principales
 
 ---
 
-## 📁 Organisation du projet
+##  Organisation du projet
 
 ```text
 PrediCare-IA/
@@ -362,7 +362,7 @@ Le parcours principal de traitement est le suivant :
 
 ---
 
-## 🚀 Installation et lancement
+##  Installation et lancement
 
 ### Prérequis
 
@@ -477,7 +477,7 @@ Le fichier du modèle doit être présent à l'emplacement attendu par le backen
 
 ---
 
-## 🔐 Sécurité et limites
+##  Sécurité et limites
 
 PrédiCare IA est un projet académique et expérimental.
 
