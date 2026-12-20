@@ -1,0 +1,559 @@
+<div class="page">
+
+    <!-- NAVIGATION FLOTTANTE -->
+    <!-- NAVBAR FLOTTANTE -->
+<header class="navbar-wrapper">
+    <nav class="navbar">
+      <a class="brand" href="#">
+        <div class="brand-icon">
+          <img src="/images/logo.png" alt="Logo PrédiCare.IA" class="brand-logo" />
+        </div>
+        <span class="brand-name">PrédiCare<span class="brand-accent">.IA</span></span>
+      </a>
+      
+        <div class="nav-links">
+          <a href="#indicateurs">Indicateurs</a>
+          <a href="#fonctionnalites">Fonctionnalités</a>
+          <a href="#fonctionnement">Fonctionnement</a>
+          <a href="#apropos">À propos</a>
+        </div>
+  
+        <button mat-flat-button class="nav-button" (click)="commencerAnalyse()   ">
+          Nouvelle analyse
+        </button>
+      </nav>
+    </header>
+  
+    <main>
+  
+      <!-- HERO SECTION -->
+      <section class="hero">
+        <div class="hero-bg">
+          <div class="hero-blob blob-blue"></div>
+          <div class="hero-blob blob-indigo"></div>
+          <div class="hero-grid"></div>
+        </div>
+  
+        <div class="container hero-layout">
+          <div class="hero-content">
+            <div class="eyebrow">
+              <span class="eyebrow-dot"></span>
+              <span>INTELLIGENCE ARTIFICIELLE & DIABÈTE</span>
+            </div>
+  
+            <h1>
+              Comprendre les indicateurs liés au
+              <span class="text-gradient">diabète</span>
+            </h1>
+  
+            <p class="hero-description">
+               <strong>Un outil accessible à tous</strong> <tr></tr>
+                <span>Gratuit · Sans compte · Sans inscription</span>
+            </p>
+  
+            <div class="hero-actions">
+              <button mat-flat-button class="primary-button" (click)="commencerAnalyse()">
+                Analyser mes données
+              </button>
+  
+              <a href="#fonctionnement" class="secondary-link">
+                Comprendre le fonctionnement
+              </a>
+            </div>
+  
+            
+          </div>
+  
+          <!-- VISUALISATION 3D DIABÈTE -->
+          <div class="hero-visual">
+            <div class="visual-backdrop-ring ring-outer"></div>
+            <div class="visual-backdrop-ring ring-inner"></div>
+  
+            <!-- Lien image modifiable en réel -->
+            <div class="hero-image-stage">
+              <img
+                src="images/cellule.png"
+                alt="Visualisation 3D cellulaire biomédicale"
+                class="hero-main-img"
+              />
+            </div>
+  
+            <!-- Carte flottante Top -->
+            <div class="floating-card card-top">
+              <div class="floating-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M12 3.5c4.5 5.2 7 8.7 7 12a7 7 0 0 1-14 0c0-3.3 2.5-6.8 7-12z" />
+                  <path d="M9.5 15.5h5M12 13v5" />
+                </svg>
+              </div>
+              <div>
+                <strong>HbA1c</strong>
+                <small>Hémoglobine glyquée</small>
+              </div>
+            </div>
+  
+            <!-- Carte flottante Bottom -->
+            <div class="floating-card card-bottom">
+              <div class="floating-icon accent-blue">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M3 13h4l2.2-5 3.6 10 2.4-5H21" />
+                </svg>
+              </div>
+              <div>
+                <strong>Glycémie</strong>
+                <small>Indicateur biologique</small>
+              </div>
+            </div>
+  
+            <div class="visual-caption">
+              <span class="caption-line"></span>
+              <span>DIABETES DATA ANALYSIS</span>
+            </div>
+          </div>
+        </div>
+      </section>
+  
+      <!-- INDICATEURS -->
+      <section class="indicators-section" id="indicateurs">
+        <div class="container">
+          <div class="section-heading">
+            <span class="section-tag">COMPRENDRE LES DONNÉES</span>
+            <h2>
+              Les indicateurs au cœur de
+              <span class="text-gradient">l'analyse du diabète.</span>
+            </h2>
+            <p>
+              Le modèle exploite plusieurs variables biologiques et facteurs
+              associés pour produire son estimation.
+            </p>
+          </div>
+  
+          <div class="indicators-grid">
+            <article class="indicator-card">
+              <div class="indicator-card-header">
+                <div class="indicator-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M3 13h4l2.2-5 3.6 10 2.4-5H21" />
+                  </svg>
+                </div>
+                <span class="indicator-unit">mg/dL</span>
+              </div>
+              <span class="indicator-label">INDICATEUR BIOLOGIQUE</span>
+              <h3>Glycémie</h3>
+              <p>Mesure de la concentration de glucose dans le sang.</p>
+            </article>
+  
+            <article class="indicator-card">
+              <div class="indicator-card-header">
+                <div class="indicator-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M12 3.5c4.5 5.2 7 8.7 7 12a7 7 0 0 1-14 0c0-3.3 2.5-6.8 7-12z" />
+                    <circle cx="12" cy="15.5" r="2" />
+                  </svg>
+                </div>
+                <span class="indicator-unit">%</span>
+              </div>
+              <span class="indicator-label">INDICATEUR BIOLOGIQUE</span>
+              <h3>HbA1c</h3>
+              <p>
+                Indicateur reflétant la glycémie moyenne sur les dernières semaines
+                et les derniers mois.
+              </p>
+            </article>
+  
+            <article class="indicator-card">
+              <div class="indicator-card-header">
+                <div class="indicator-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <rect x="4" y="5" width="16" height="15" rx="3" />
+                    <path d="M12 9v4M10 11h4" />
+                  </svg>
+                </div>
+                <span class="indicator-unit">kg/m²</span>
+              </div>
+              <span class="indicator-label">INDICATEUR CORPOREL</span>
+              <h3>Indice de masse corporelle</h3>
+              <p>
+                Rapport entre le poids et la taille, utilisé comme variable dans le
+                modèle.
+              </p>
+            </article>
+          </div>
+  
+          <div class="indicator-note">
+            <svg class="note-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M4 6h16M4 12h16M4 18h16" />
+              <circle cx="8" cy="6" r="2" fill="currentColor" />
+              <circle cx="16" cy="12" r="2" fill="currentColor" />
+              <circle cx="11" cy="18" r="2" fill="currentColor" />
+            </svg>
+            <span>
+              Ces indicateurs sont analysés avec d'autres variables, notamment
+              l'âge, le sexe, l'hypertension, les maladies cardiaques et
+              l'historique de tabagisme.
+            </span>
+          </div>
+        </div>
+      </section>
+  
+      <!-- FONCTIONNALITÉS -->
+      <section class="features-section" id="fonctionnalites">
+        <div class="container">
+          <div class="section-heading">
+            <span class="section-tag">L'ENVIRONNEMENT PRÉDICARE</span>
+            <h2>
+              Une analyse structurée,
+              <span class="text-gradient">de la donnée au résultat.</span>
+            </h2>
+            <p>
+              Plusieurs possibilités pour fournir les informations nécessaires à
+              l'estimation statistique.
+            </p>
+          </div>
+  
+          <div class="features-grid">
+            <article class="feature-card feature-primary">
+              <div class="card-top">
+                <div class="feature-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M6 3h8l4 4v14H6V3z" />
+                    <path d="M14 3v4h4M9 13h6M9 17h4" />
+                  </svg>
+                </div>
+                <span class="card-index">01 / IMPORT</span>
+              </div>
+              <h3>Extraction des bilans biologiques</h3>
+              <p>
+                Importez vos comptes rendus biologiques au format PDF ou image pour
+                extraire les indicateurs disponibles, notamment la glycémie et
+                l'HbA1c.
+              </p>
+              <div class="card-bottom">
+                <span>PDF & IMAGES</span>
+                <svg class="mini-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M12 16V4M7 9l5-5 5 5M4 20h16" />
+                </svg>
+              </div>
+            </article>
+  
+            <article class="feature-card">
+              <div class="card-top">
+                <div class="feature-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M9 5h6M9 3h6v4H9V3z" />
+                    <path d="M6 5h3v16H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm9 0h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3V5z" />
+                    <path d="M10 13l2 2 4-4" />
+                  </svg>
+                </div>
+                <span class="card-index">02 / SAISIE</span>
+              </div>
+              <h3>Compléter les informations</h3>
+              <p>
+                Vérifiez les données extraites et renseignez les informations
+                manquantes. Vous pouvez également effectuer une saisie entièrement
+                manuelle.
+              </p>
+              <div class="card-bottom">
+                <span>SAISIE & VÉRIFICATION</span>
+                <svg class="mini-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M5 13l4 4L19 7" />
+                </svg>
+              </div>
+            </article>
+  
+            <article class="feature-card">
+              <div class="card-top">
+                <div class="feature-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M4 19V9M10 19V5M16 19v-7M22 19H2" />
+                  </svg>
+                </div>
+                <span class="card-index">03 / ESTIMATION</span>
+              </div>
+              <h3>Analyse par machine learning</h3>
+              <p>
+                Le modèle de classification analyse les variables fournies et
+                retourne une classe estimée ainsi que les probabilités associées.
+              </p>
+              <div class="card-bottom">
+                <span>LOGISTIC REGRESSION</span>
+                <svg class="mini-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="6" cy="12" r="2.5" />
+                  <circle cx="18" cy="6" r="2.5" />
+                  <circle cx="18" cy="18" r="2.5" />
+                  <path d="M8.3 10.9l7.4-3.8M8.3 13.1l7.4 3.8" />
+                </svg>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+  
+      <!-- FONCTIONNEMENT -->
+      <section class="how-section" id="fonctionnement">
+        <div class="container how-layout">
+          <div class="how-visual">
+            <div class="how-glow"></div>
+  
+            <div class="how-panel">
+              <div class="panel-header">
+                <div>
+                  <span class="panel-kicker">PROCESSUS D'ANALYSE</span>
+                  <h3>De vos données au résultat.</h3>
+                </div>
+                <div class="panel-badge-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <circle cx="6" cy="6" r="2.5" />
+                    <circle cx="18" cy="6" r="2.5" />
+                    <circle cx="12" cy="18" r="2.5" />
+                    <path d="M8 7.5l3.2 8.2M16 7.5l-3.2 8.2" />
+                  </svg>
+                </div>
+              </div>
+  
+              <div class="process-list">
+                <div class="process-item">
+                  <div class="process-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path d="M12 16V4M7 9l5-5 5 5M4 20h16" />
+                    </svg>
+                  </div>
+                  <div class="process-text">
+                    <strong>Collecte des données</strong>
+                    <span>Import PDF ou saisie manuelle</span>
+                  </div>
+                  <svg class="process-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M8.5 12.2l2.3 2.3 4.7-4.8" />
+                  </svg>
+                </div>
+  
+                <div class="process-connector"></div>
+  
+                <div class="process-item">
+                  <div class="process-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <rect x="4" y="4" width="16" height="16" rx="3" />
+                      <path d="M8 12l2.5 2.5L16 9" />
+                    </svg>
+                  </div>
+                  <div class="process-text">
+                    <strong>Vérification des indicateurs</strong>
+                    <span>Contrôle et validation des informations</span>
+                  </div>
+                  <svg class="process-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M8.5 12.2l2.3 2.3 4.7-4.8" />
+                  </svg>
+                </div>
+  
+                <div class="process-connector"></div>
+  
+                <div class="process-item active-step">
+                  <div class="process-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path d="M4 19V9M10 19V5M16 19v-7M22 19H2" />
+                    </svg>
+                  </div>
+                  <div class="process-text">
+                    <strong>Estimation par le modèle</strong>
+                    <span>Classification statistique</span>
+                  </div>
+                  <svg class="process-check spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z" />
+                  </svg>
+                </div>
+              </div>
+            </div>
+  
+            <!-- Vignette décorative (lien modifiable en réel) -->
+            <div class="how-thumb">
+              <img
+                src="images/pharma.png"
+                alt="Appareil de mesure de glycémie 3D"
+              />
+            </div>
+          </div>
+  
+          <div class="how-content">
+            <span class="section-tag">COMMENT ÇA FONCTIONNE ?</span>
+            <h2>
+              De vos indicateurs biologiques à une
+              <span class="text-gradient">estimation statistique.</span>
+            </h2>
+            <p>
+              PrédiCare IA organise les données nécessaires avant de les
+              transmettre à son modèle de classification. Chaque information peut
+              être vérifiée et corrigée avant l'analyse.
+            </p>
+  
+            <div class="benefits-list">
+              <div class="how-benefit">
+                <svg class="benefit-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M8.5 12.2l2.3 2.3 4.7-4.8" />
+                </svg>
+                <span>Import de documents facultatif</span>
+              </div>
+              <div class="how-benefit">
+                <svg class="benefit-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M8.5 12.2l2.3 2.3 4.7-4.8" />
+                </svg>
+                <span>Possibilité de saisie manuelle</span>
+              </div>
+              <div class="how-benefit">
+                <svg class="benefit-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M8.5 12.2l2.3 2.3 4.7-4.8" />
+                </svg>
+                <span>Validation des données avant estimation</span>
+              </div>
+            </div>
+  
+            <button mat-flat-button class="primary-button" (click)="commencerAnalyse()">
+              Lancer une analyse
+            </button>
+          </div>
+        </div>
+      </section>
+  
+      <!-- RÉSULTAT -->
+      <section class="result-section">
+        <div class="result-bg-shape shape-left"></div>
+        <div class="result-bg-shape shape-right"></div>
+  
+        <div class="container result-layout">
+          <div class="result-content">
+            <span class="section-tag tag-dark">Comprendre le résultat</span>
+            <h2>
+              Une estimation accompagnée de
+              <span class="text-light-blue">probabilités.</span>
+            </h2>
+            <p>
+              À partir des informations validées, le modèle produit une estimation
+              appartenant à l'une de ses deux classes.
+            </p>
+  
+            <div class="result-class">
+              <div class="class-dot class-zero"></div>
+              <div>
+                <strong>Classe 0</strong>
+                <span>Absence de diabète selon le modèle</span>
+              </div>
+            </div>
+  
+            <div class="result-class">
+              <div class="class-dot class-one"></div>
+              <div>
+                <strong>Classe 1</strong>
+                <span>Diabète selon le modèle</span>
+              </div>
+            </div>
+          </div>
+  
+          <div class="result-visual">
+            <div class="result-panel">
+              <div class="result-panel-header">
+                <div>
+                  <span class="result-kicker">Exemple de restitution</span>
+                  <h3>Résultat statistique</h3>
+                </div>
+                <div class="result-header-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M12 3a9 9 0 1 0 9 9h-9V3z" />
+                    <path d="M15 3a6 6 0 0 1 6 6h-6V3z" />
+                  </svg>
+                </div>
+              </div>
+  
+              <div class="probability-group">
+                <div class="probability-row">
+                  <div>
+                    <span class="prob-class">Classe 0</span>
+                    <strong>Probabilité A</strong>
+                  </div>
+                  <span class="probability-placeholder">-- %</span>
+                </div>
+                <div class="probability-track">
+                  <div class="probability-fill fill-zero"></div>
+                </div>
+              </div>
+  
+              <div class="probability-group">
+                <div class="probability-row">
+                  <div>
+                    <span class="prob-class">Classe 1</span>
+                    <strong>Probabilité B</strong>
+                  </div>
+                  <span class="probability-placeholder">-- %</span>
+                </div>
+                <div class="probability-track">
+                  <div class="probability-fill fill-one"></div>
+                </div>
+              </div>
+  
+              <div class="result-disclaimer">
+                <svg class="disclaimer-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 8v5M12 16h.01" />
+                </svg>
+                <span>Illustration de la présentation des probabilités, sans résultat patient.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+  
+      <!-- AVERTISSEMENT -->
+      <section class="warning-section" id="apropos">
+        <div class="container">
+          <div class="warning-card">
+            <div class="warning-symbol">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M12 3l7 3v6c0 5-3.2 8.2-7 9-3.8-.8-7-4-7-9V6l7-3z" />
+                <path d="M12 8v5M12 16h.01" />
+              </svg>
+            </div>
+            <div class="warning-content">
+              <span>TRANSPARENCE & RESPONSABILITÉ</span>
+              <h3>Une estimation statistique ne constitue pas un diagnostic.</h3>
+              <p>
+                PrédiCare IA est un outil expérimental d'estimation statistique de
+                la présence ou de l'absence de diabète. Les résultats sont issus
+                d'un modèle d'apprentissage automatique et ne remplacent jamais
+                l'évaluation d'un professionnel de santé.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+  
+    </main>
+  
+    <!-- FOOTER -->
+   <!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-main">
+      <a class="brand footer-brand" href="#">
+        <div class="brand-icon">
+          <img src="/images/logo.png" alt="Logo PrédiCare.IA" class="brand-logo" />
+        </div>
+        <span class="brand-name">PrédiCare<span class="brand-accent">.IA</span></span>
+      </a>
+      ...
+          <p>
+            L'intelligence artificielle appliquée à l'estimation statistique du
+            diabète.
+          </p>
+        </div>
+  
+        <div class="footer-bottom">
+          <span>© 2026 PrédiCare IA</span>
+          <span>Diabète · Données biologiques · Machine Learning</span>
+        </div>
+      </div>
+    </footer>
+  
+  </div>

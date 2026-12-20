@@ -1,0 +1,390 @@
+
+<div class="page">
+
+    <!-- Formes décoratives (demi-rectangles inclinés) -->
+    <div class="page-bg-shape shape-tl" aria-hidden="true"></div>
+    <div class="page-bg-shape shape-br" aria-hidden="true"></div>
+    <div class="page-bg-shape shape-mid" aria-hidden="true"></div>
+
+    <!-- Navigation -->
+    <header class="header">
+      <a routerLink="/" class="logo">
+        <div class="brand-icon">
+          <img src="/images/logo.png" alt="Logo PrédiCare.IA" class="brand-logo" />
+        </div>
+        <span>PrédiCare <strong>IA</strong></span>
+      </a>
+  
+      <nav class="header-links">
+        <a routerLink="/historique" class="header-btn header-btn-outline">Historique</a>
+        <a routerLink="/" class="header-btn header-btn-ghost">← Accueil</a>
+      </nav>
+    </header>
+  
+  
+    <main class="form-container">
+  
+      <!-- En-tête -->
+      <div class="form-heading">
+  
+        @if (etapeActuelle === 1) {
+          <span class="step-label">ÉTAPE 01 / 03</span>
+          <h1>Votre profil</h1>
+          <p>Quelques informations pour commencer votre analyse.</p>
+        }
+  
+        @if (etapeActuelle === 2) {
+          <span class="step-label">ÉTAPE 02 / 03</span>
+          <h1>Vos antécédents</h1>
+          <p>Quelques questions sur votre historique médical.</p>
+        }
+  
+        @if (etapeActuelle === 3) {
+          <span class="step-label">ÉTAPE 03 / 03</span>
+          <h1>Vos mesures médicales</h1>
+          <p>Renseignez les valeurs de vos examens médicaux.</p>
+        }
+  
+      </div>
+  
+  
+      <!-- Progression -->
+      <div class="progress">
+        <div
+          class="progress-fill"
+          [style.width.%]="(etapeActuelle / 3) * 100">
+        </div>
+      </div>
+  
+  
+      <form (ngSubmit)="continuer()">
+  
+        <!-- ÉTAPE 1 : PROFIL PERSONNEL -->
+        @if (etapeActuelle === 1) {
+  
+          <div class="form-section">
+  
+            <h2>Informations personnelles</h2>
+  
+            <div class="field">
+              <label for="age">Quel âge avez-vous ?</label>
+  
+              <div class="input-wrapper">
+                <input
+                  id="age"
+                  type="number"
+                  name="age"
+                  [(ngModel)]="age"
+                  min="1"
+                  max="120"
+                  placeholder="Ex. 25"
+                />
+                <span class="unit">ans</span>
+              </div>
+            </div>
+  
+            <div class="field">
+              <label for="sexe">Quel est votre sexe ?</label>
+  
+              <select
+                id="sexe"
+                name="sexe"
+                [(ngModel)]="sexe">
+  
+                <option value="" disabled>Sélectionner</option>
+                <option value="Female">Femme</option>
+                <option value="Male">Homme</option>
+  
+              </select>
+            </div>
+  
+          </div>
+  
+  
+          <div class="form-section document-section">
+  
+            <h2>Document médical <span class="optional">(facultatif)</span></h2>
+  
+            <label class="upload-area" for="documentInput">
+  
+              <span class="upload-icon">↑</span>
+  
+              <span class="upload-text">
+                <strong>Importer un document</strong>
+                <small>PDF, JPG ou PNG</small>
+              </span>
+  
+              <span class="upload-action">Parcourir</span>
+  
+            </label>
+  
+            <input
+              id="documentInput"
+              type="file"
+              accept=".pdf,.jpg,.jpeg,.png"
+              (change)="selectionnerFichier($event)"
+              hidden
+            />
+  
+            @if (fichier) {
+              <div class="file-selected">
+                <span>📄 {{ fichier.name }}</span>
+  
+                <button
+                  type="button"
+                  class="remove-file"
+                  (click)="supprimerFichier()">
+                  Supprimer
+                </button>
+              </div>
+            }
+
+            @if (extractionEnCours) {
+              <p class="upload-status">Lecture du document en cours…</p>
+            } @else if (messageExtraction) {
+              <p class="upload-status">{{ messageExtraction }}</p>
+            }
+  
+          </div>
+  
+        }
+  
+  
+        <!-- ÉTAPE 2 : ANTÉCÉDENTS -->
+        @if (etapeActuelle === 2) {
+  
+          <div class="form-section">
+  
+            <h2>Historique médical</h2>
+  
+            <div class="field">
+  
+              <label>
+                Avez-vous de l'hypertension artérielle ?
+              </label>
+  
+              <div class="choice-group">
+  
+                <label class="choice">
+                  <input
+                    type="radio"
+                    name="hypertension"
+                    [value]="1"
+                    [(ngModel)]="hypertension"
+                  />
+                  <span>Oui</span>
+                </label>
+  
+                <label class="choice">
+                  <input
+                    type="radio"
+                    name="hypertension"
+                    [value]="0"
+                    [(ngModel)]="hypertension"
+                  />
+                  <span>Non</span>
+                </label>
+  
+              </div>
+  
+            </div>
+  
+  
+            <div class="field">
+  
+              <label>
+                Avez-vous déjà eu une maladie cardiaque ?
+              </label>
+  
+              <div class="choice-group">
+  
+                <label class="choice">
+                  <input
+                    type="radio"
+                    name="heartDisease"
+                    [value]="1"
+                    [(ngModel)]="heartDisease"
+                  />
+                  <span>Oui</span>
+                </label>
+  
+                <label class="choice">
+                  <input
+                    type="radio"
+                    name="heartDisease"
+                    [value]="0"
+                    [(ngModel)]="heartDisease"
+                  />
+                  <span>Non</span>
+                </label>
+  
+              </div>
+  
+            </div>
+  
+          </div>
+  
+  
+          <div class="form-section">
+  
+            <h2>Habitudes de vie</h2>
+  
+            <div class="field">
+  
+              <label for="smokingHistory">
+                Quelle est votre situation concernant le tabac ?
+              </label>
+  
+              <select
+                id="smokingHistory"
+                name="smokingHistory"
+                [(ngModel)]="smokingHistory">
+  
+                <option value="" disabled>Sélectionner</option>
+                <option value="never">Jamais fumé</option>
+                <option value="former">Ancien fumeur</option>
+                <option value="current">Fumeur actuel</option>
+                <option value="ever">A déjà fumé</option>
+                <option value="not current">Ne fume pas actuellement</option>
+                <option value="No Info">Non renseigné</option>
+  
+              </select>
+  
+            </div>
+  
+          </div>
+  
+        }
+  
+  
+        <!-- ÉTAPE 3 : MESURES MÉDICALES -->
+        @if (etapeActuelle === 3) {
+  
+          <div class="form-section">
+  
+            <h2>Mesures corporelles</h2>
+  
+            <div class="field">
+  
+              <label for="bmi">Indice de masse corporelle (IMC)</label>
+  
+              <div class="input-wrapper">
+  
+                <input
+                  id="bmi"
+                  type="number"
+                  name="bmi"
+                  [(ngModel)]="bmi"
+                  min="0.1"
+                  step="0.1"
+                  placeholder="Ex. 24.5"
+                />
+  
+                <span class="unit">kg/m²</span>
+  
+              </div>
+  
+            </div>
+  
+          </div>
+  
+  
+          <div class="form-section">
+  
+            <h2>Résultats des analyses sanguines</h2>
+  
+            <div class="field">
+  
+              <label for="hba1c">Taux d'hémoglobine glyquée (HbA1c)</label>
+  
+              <div class="input-wrapper">
+  
+                <input
+                  id="hba1c"
+                  type="number"
+                  name="hba1c"
+                  [(ngModel)]="hba1c"
+                  min="0.1"
+                  step="0.1"
+                  placeholder="Ex. 5.7"
+                />
+  
+                <span class="unit">%</span>
+  
+              </div>
+  
+            </div>
+  
+  
+            <div class="field">
+  
+              <label for="glucose">Glycémie</label>
+  
+              <div class="input-wrapper">
+  
+                <input
+                  id="glucose"
+                  type="number"
+                  name="glucose"
+                  [(ngModel)]="glucose"
+                  min="0.1"
+                  step="0.1"
+                  placeholder="Ex. 110"
+                />
+  
+                <span class="unit">mg/dL</span>
+  
+              </div>
+  
+            </div>
+  
+          </div>
+  
+        }
+  
+  
+        <!-- MESSAGE D'ERREUR -->
+        @if (erreur) {
+          <p class="error-message">{{ erreur }}</p>
+        }
+  
+  
+        <!-- NAVIGATION ENTRE LES ÉTAPES -->
+        <div class="form-footer">
+  
+          @if (etapeActuelle > 1) {
+            <button
+              type="button"
+              class="btn btn-secondary"
+              (click)="precedent()">
+              ← Étape précédente
+            </button>
+          } @else {
+            <span class="footer-step">Étape 01 / 03</span>
+          }
+  
+          <button type="submit" class="btn btn-primary" [disabled]="envoiEnCours || extractionEnCours">
+
+            @if (envoiEnCours) {
+              Analyse en cours…
+            } @else if (etapeActuelle < 3) {
+              Continuer vers l’étape suivante →
+            } @else {
+              Lancer l’analyse ✓
+            }
+
+          </button>
+  
+        </div>
+  
+      </form>
+  
+    </main>
+  
+  
+    <footer class="footer">
+      PrédiCare IA · Estimation statistique du statut diabétique
+    </footer>
+  
+  </div>
+  

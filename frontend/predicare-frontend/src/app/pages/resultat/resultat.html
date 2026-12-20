@@ -1,0 +1,160 @@
+<div class="page">
+
+  <!-- Formes décoratives (demi-rectangles inclinés) -->
+  <div class="page-bg-shape shape-tl" aria-hidden="true"></div>
+  <div class="page-bg-shape shape-br" aria-hidden="true"></div>
+  <div class="page-bg-shape shape-mid" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="header">
+    <a routerLink="/" class="logo">
+      <div class="brand-icon">
+        <img src="/images/logo.png" alt="Logo PrédiCare.IA" class="brand-logo" />
+      </div>
+      <span>PrédiCare <strong>IA</strong></span>
+    </a>
+
+    <nav class="header-links">
+      <a routerLink="/historique" class="header-btn header-btn-outline">Historique</a>
+      <a routerLink="/" class="header-btn header-btn-ghost">← Accueil</a>
+    </nav>
+  </header>
+
+
+  <main class="result-container">
+
+    @if (chargement) {
+
+      <p class="status">Chargement du résultat…</p>
+
+    } @else if (erreur) {
+
+      <div class="result-heading">
+        <h1>Résultat indisponible</h1>
+        <p>{{ erreur }}</p>
+      </div>
+
+      <div class="result-actions">
+        <a routerLink="/analyse" class="btn btn-primary">Lancer une nouvelle analyse</a>
+        <a routerLink="/" class="btn btn-secondary">Retour à l'accueil</a>
+      </div>
+
+    } @else if (analyse && donnees) {
+
+      <div class="result-heading">
+        <span class="step-label">ESTIMATION STATISTIQUE</span>
+        <h1>
+          @if (analyse.classe_predite === 1) {
+            Estimation positive
+          } @else {
+            Estimation négative
+          }
+        </h1>
+        <p>
+          Résultat du {{ analyse.date_analyse | date: 'dd/MM/yyyy à HH:mm' }}.
+          Il s’agit d’une estimation, pas d’un diagnostic médical.
+        </p>
+      </div>
+
+      <!-- Badge clair positif / négatif -->
+      @if (analyse.classe_predite === 1) {
+        <div class="verdict-badge positive" style="display: flex; width: fit-content; margin-left: auto; margin-right: auto;">
+          <span class="verdict-dot"></span>
+          Résultat positif — Diabète selon le modèle
+        </div>
+      } @else {
+        <div class="verdict-badge negative" style="display: flex; width: fit-content; margin-left: auto; margin-right: auto;">
+          <span class="verdict-dot"></span>
+          Résultat négatif — Absence de diabète selon le modèle
+        </div>
+      }
+
+      <!-- Jauge type aiguille de montre -->
+      <div class="gauge-card">
+        <div class="gauge-wrap">
+          <svg class="gauge-svg" viewBox="0 0 260 150" aria-hidden="true">
+            <!-- Track (arc 180°) -->
+            <path
+              class="gauge-track"
+              d="M 30 130 A 100 100 0 0 1 230 130"
+            />
+            <!-- Progress arc — longueur totale ~314 (π*100) -->
+            <path
+              class="gauge-progress"
+              [class.neg]="analyse.classe_predite === 0"
+              [class.pos]="analyse.classe_predite === 1"
+              d="M 30 130 A 100 100 0 0 1 230 130"
+              [attr.stroke-dasharray]="314"
+              [attr.stroke-dashoffset]="314 - (314 * (analyse.classe_predite === 1 ? pourcentageClasse1 : pourcentageClasse0) / 100)"
+            />
+            <!-- Aiguille -->
+            <g
+              class="gauge-needle"
+              [style.transform]="'rotate(' + ((analyse.classe_predite === 1 ? pourcentageClasse1 : pourcentageClasse0) / 100 * 180 - 90) + 'deg)'"
+            >
+              <line x1="130" y1="130" x2="130" y2="42" stroke="#f1f5f9" stroke-width="3" stroke-linecap="round" />
+              <circle cx="130" cy="130" r="8" class="gauge-center" />
+            </g>
+          </svg>
+        </div>
+
+        <div class="gauge-value-block">
+          <div class="gauge-pct">
+            {{ (analyse.classe_predite === 1 ? pourcentageClasse1 : pourcentageClasse0) | number: '1.0-0' }}<span>%</span>
+          </div>
+          <div class="gauge-caption">
+            Probabilité de la classe retenue
+          </div>
+        </div>
+
+        <div class="gauge-legend">
+          <div class="legend-item neg">
+            <span class="label">Classe 0 — Absence</span>
+            <span class="val">{{ pourcentageClasse0 | number: '1.0-1' }} %</span>
+          </div>
+          <div class="legend-item pos">
+            <span class="label">Classe 1 — Diabète</span>
+            <span class="val">{{ pourcentageClasse1 | number: '1.0-1' }} %</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Données utilisées (compact) -->
+      <div class="details-card">
+        <h2>Données utilisées</h2>
+        <dl class="data-grid">
+          <div class="data-row"><dt>Âge</dt><dd>{{ donnees.age | number: '1.0-0' }} ans</dd></div>
+          <div class="data-row"><dt>Sexe</dt><dd>{{ libelleSexe(donnees.gender) }}</dd></div>
+          <div class="data-row"><dt>Hypertension</dt><dd>{{ libelleOuiNon(donnees.hypertension) }}</dd></div>
+          <div class="data-row"><dt>Maladie cardiaque</dt><dd>{{ libelleOuiNon(donnees.heart_disease) }}</dd></div>
+          <div class="data-row"><dt>Tabac</dt><dd>{{ libelleTabac(donnees.smoking_history) }}</dd></div>
+          <div class="data-row"><dt>IMC</dt><dd>{{ donnees.bmi | number: '1.0-2' }}</dd></div>
+          <div class="data-row"><dt>HbA1c</dt><dd>{{ donnees.HbA1c_level | number: '1.0-2' }} %</dd></div>
+          <div class="data-row"><dt>Glycémie</dt><dd>{{ donnees.blood_glucose_level | number: '1.0-2' }} mg/dL</dd></div>
+        </dl>
+      </div>
+
+      <p class="disclaimer">
+        PrédiCare IA est un outil expérimental. Ce résultat, issu d’un modèle
+        d’apprentissage automatique, ne remplace jamais l’évaluation
+        d’un professionnel de santé.
+      </p>
+
+      <div class="result-actions">
+        <a routerLink="/analyse" class="btn btn-primary">Lancer une nouvelle analyse</a>
+        <div class="btn-row">
+          <a routerLink="/historique" class="btn btn-secondary">Voir l’historique</a>
+          <a routerLink="/" class="btn btn-secondary">Retour à l’accueil</a>
+        </div>
+      </div>
+
+    }
+
+  </main>
+
+
+  <footer class="footer">
+    PrédiCare IA · Estimation statistique du statut diabétique
+  </footer>
+
+</div>

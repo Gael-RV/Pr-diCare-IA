@@ -1,0 +1,1 @@
+python -c "from app.services.extraction_service import extraire_texte_document; print(extraire_texte_document('tests/document_test.pdf'))"

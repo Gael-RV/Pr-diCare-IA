@@ -1,0 +1,117 @@
+<div class="page">
+
+  <!-- Formes décoratives (demi-rectangles inclinés) -->
+  <div class="page-bg-shape shape-tl" aria-hidden="true"></div>
+  <div class="page-bg-shape shape-br" aria-hidden="true"></div>
+  <div class="page-bg-shape shape-mid" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="header">
+    <a routerLink="/" class="logo">
+      <div class="brand-icon">
+        <img src="/images/logo.png" alt="Logo PrédiCare.IA" class="brand-logo" />
+      </div>
+      <span>PrédiCare <strong>IA</strong></span>
+    </a>
+
+    <a routerLink="/" class="header-btn header-btn-ghost">← Accueil</a>
+  </header>
+
+
+  <main class="history-container">
+
+    <div class="history-heading">
+      <span class="step-label">HISTORIQUE</span>
+      <h1>Vos analyses précédentes</h1>
+      <p>Liste enregistrée dans ce navigateur, de la plus récente à la plus ancienne.</p>
+    </div>
+
+    @if (chargement) {
+
+      <p class="status">Chargement de l'historique…</p>
+
+    } @else {
+
+      @if (erreur) {
+        <p class="error-message">{{ erreur }}</p>
+      }
+
+      @if (lignes.length === 0) {
+
+        <div class="empty">
+          <h2>Aucune analyse enregistrée</h2>
+          <p>Les analyses que vous réaliserez sur cet appareil apparaîtront ici.</p>
+          <a routerLink="/analyse" class="btn btn-primary">Lancer une nouvelle analyse</a>
+        </div>
+
+      } @else {
+
+        <ul class="history-list">
+
+          @for (ligne of lignes; track ligne.donneesId) {
+
+            <li class="history-item">
+
+              <div class="item-main">
+                <span class="item-date">
+                  {{ ligne.analyse.date_analyse | date: 'dd/MM/yyyy à HH:mm' }}
+                </span>
+
+                <strong class="item-title">
+                  @if (ligne.analyse.classe_predite === 1) {
+                    Estimation positive
+                  } @else {
+                    Estimation négative
+                  }
+                </strong>
+
+                @if (ligne.analyse.classe_predite === 1) {
+                  <span class="item-badge pos">Diabète selon le modèle</span>
+                } @else {
+                  <span class="item-badge neg">Absence de diabète selon le modèle</span>
+                }
+
+                <span class="item-meta">
+                  Classe 0 : {{ pourcentage(ligne.analyse.probabilite_classe_0) | number: '1.0-1' }} %
+                  · Classe 1 : {{ pourcentage(ligne.analyse.probabilite_classe_1) | number: '1.0-1' }} %
+                </span>
+
+                <span class="item-meta">
+                  {{ libelleSexe(ligne.donnees.gender) }}, {{ ligne.donnees.age | number: '1.0-0' }} ans
+                  · HbA1c {{ ligne.donnees.HbA1c_level | number: '1.0-2' }} %
+                  · Glycémie {{ ligne.donnees.blood_glucose_level | number: '1.0-2' }} mg/dL
+                </span>
+              </div>
+
+              <div class="item-actions">
+                <a [routerLink]="['/resultat', ligne.donneesId]" class="btn btn-detail">Voir le détail</a>
+                <button type="button" class="btn btn-danger" (click)="retirer(ligne.donneesId)">
+                  Retirer de la liste
+                </button>
+              </div>
+
+            </li>
+
+          }
+
+        </ul>
+
+        <div class="history-footer">
+          <a routerLink="/analyse" class="btn btn-primary">Lancer une nouvelle analyse</a>
+          <button type="button" class="btn btn-secondary" (click)="vider()">
+            Vider la liste de cet appareil
+          </button>
+        </div>
+
+      }
+
+    }
+
+  </main>
+
+
+  <footer class="footer">
+    PrédiCare IA · Estimation statistique du statut diabétique
+  </footer>
+
+</div>

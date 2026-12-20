@@ -1,0 +1,10 @@
+{
+  "folders": [
+    { "path": "frontend/predicare-frontend", "name": "frontend" },
+    { "path": "backend", "name": "backend" },
+    { "path": "machine-learning", "name": "machine-learning" }
+  ],
+  "settings": {
+    "typescript.tsdk": "frontend/node_modules/typescript/lib"
+  }
+}
