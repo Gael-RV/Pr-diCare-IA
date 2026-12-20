@@ -1,6 +1,6 @@
 # 🩺 PrédiCare IA
 
-**PrédiCare IA – Outil  intelligente d'analyse de documents médicaux et d'estimation statistique du statut diabétique.**
+**Outil intelligent d'analyse de documents médicaux et d'estimation statistique du statut diabétique.**
 
 ![Python](https://img.shields.io/badge/Python-3.x-3776AB?logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?logo=fastapi&logoColor=white)
@@ -17,7 +17,7 @@
 L'application propose deux moyens de renseigner les informations :
 
 - La saisie manuelle des données dans un formulaire.
-- L'importation d'un document médical au format PDF ou image, suivi d'une extraction automatique des informations disponibles.
+- L'importation d'un document médical au format PDF ou image, suivie d'une extraction automatique des informations disponibles.
 
 Les informations extraites peuvent être complétées ou corrigées avant leur validation et leur analyse par un modèle de Machine Learning.
 
@@ -51,7 +51,7 @@ L'utilisateur peut renseigner les informations nécessaires à l'analyse :
 
 ### 2. Importation et extraction documentaire
 
-L'application accepte les documents médicaux au format :
+L'application accepte les documents médicaux aux formats :
 
 - PDF
 - JPG / JPEG
@@ -59,11 +59,12 @@ L'application accepte les documents médicaux au format :
 
 Le backend utilise des outils de traitement documentaire pour extraire les informations disponibles.
 
-Technologies utilisées :
-- PyMuPDF pour le traitement des fichiers PDF.
-- Tesseract OCR pour la reconnaissance de texte dans les images et les documents numérisés.
+**Technologies utilisées :**
 
-Les informations non détectées peuvent être renseignées manuellement.
+- **PyMuPDF** : traitement et extraction du texte des fichiers PDF.
+- **Tesseract OCR** : reconnaissance optique de caractères pour les images et les documents numérisés.
+
+Les informations non détectées peuvent être renseignées manuellement par l'utilisateur.
 
 ### 3. Complétion et validation des données
 
@@ -76,6 +77,7 @@ Les données sont ensuite enregistrées et validées avant de pouvoir être anal
 Une fois les données validées, elles sont transmises au modèle de classification entraîné.
 
 Le système retourne :
+
 - La classe prédite.
 - La probabilité associée à la classe 0.
 - La probabilité associée à la classe 1.
@@ -83,6 +85,7 @@ Le système retourne :
 ### 5. Gestion des données et des analyses
 
 L'application permet notamment :
+
 - L'enregistrement des données.
 - La consultation des données.
 - La modification des informations, avec conservation des versions précédentes.
@@ -101,7 +104,7 @@ Le projet utilise un problème de **classification binaire supervisée**.
 La variable cible est `diabetes` :
 
 | Valeur | Signification |
-|---|---|
+|:---:|---|
 | 0 | Absence de diabète selon l'étiquette du dataset |
 | 1 | Présence de diabète selon l'étiquette du dataset |
 
@@ -153,7 +156,11 @@ Ces résultats correspondent à l'évaluation effectuée sur le dataset traité 
 
 Le modèle entraîné est sauvegardé au format `.joblib` :
 
-`machine-learning/models/diabetes_model.joblib`
+```text
+machine-learning/
+└── models/
+    └── diabetes_model.joblib
+```
 
 Le backend charge ce modèle pour effectuer les estimations.
 
@@ -193,25 +200,29 @@ Le dataset contient des informations médicales et démographiques associées à
 
 Le projet distingue deux versions :
 
-- **Dataset brut :** 100 000 observations provenant de la source initiale.
-- **Dataset traité :** 170 000 observations après ajout de 70 000 observations synthétiques positives dans le cadre de la préparation des données.
+| Version | Nombre d'observations | Description |
+|---|---:|---|
+| Dataset brut | 100 000 | Données provenant de la source initiale |
+| Dataset traité | 170 000 | Données après ajout de 70 000 observations synthétiques positives |
 
 Le fichier traité est utilisé pour l'entraînement du modèle.
 
-Emplacements prévus :
+**Organisation des données :**
 
 ```text
 machine-learning/
-├── data/
-│   ├── raw/
-│   │   └── diabetes.csv
-│   └── processed/
-│       └── diabetes.csv
+└── data/
+    ├── raw/
+    │   └── diabetes.csv
+    └── processed/
+        └── diabetes.csv
 ```
 
 Les observations synthétiques ne doivent pas être considérées comme de véritables dossiers médicaux.
 
-**Note sur la licence :** la page Hugging Face de la source utilisée ne présente pas de licence clairement déclarée. Vérifier les conditions de redistribution auprès de la source originale avant de republier le fichier CSV.
+**Note sur la licence :**
+
+La page Hugging Face de la source utilisée ne présente pas de licence clairement déclarée. Il convient de vérifier les conditions de redistribution auprès de la source originale avant de republier le fichier CSV.
 
 ---
 
@@ -220,31 +231,33 @@ Les observations synthétiques ne doivent pas être considérées comme de véri
 PrédiCare IA repose sur une architecture composée de trois parties principales :
 
 ```text
-                  UTILISATEUR
-                       |
-                       v
-              FRONTEND ANGULAR
-                       |
-                       | Requêtes HTTP
-                       v
-                 API FASTAPI
-                       |
-          +------------+------------+
-          |            |            |
-          v            v            v
-    EXTRACTION     DONNÉES       ANALYSE ML
-    DOCUMENTS      PATIENT       LOGISTIC
-          |            |         REGRESSION
-          |            v            |
-          |       POSTGRESQL        |
-          |                         |
-          +-------------------------+
-                       |
-                       v
-                RÉSULTAT JSON
-                       |
-                       v
-              AFFICHAGE ANGULAR
+                    UTILISATEUR
+                         |
+                         v
+                 FRONTEND ANGULAR
+                         |
+                    Requêtes HTTP
+                         |
+                         v
+                    API FASTAPI
+                         |
+          +--------------+--------------+
+          |              |              |
+          v              v              v
+      EXTRACTION       DONNÉES       ANALYSE ML
+      DOCUMENTS        PATIENT       LOGISTIC
+          |              |          REGRESSION
+          |              |              |
+          |              v              |
+          |          POSTGRESQL         |
+          |              |              |
+          +--------------+--------------+
+                         |
+                         v
+                    RÉSULTAT JSON
+                         |
+                         v
+                  AFFICHAGE ANGULAR
 ```
 
 ### Technologies utilisées
@@ -273,6 +286,7 @@ PrediCare-IA/
 │       │   └── app/
 │       │       ├── pages/
 │       │       └── services/
+│       │
 │       ├── angular.json
 │       └── package.json
 │
@@ -289,20 +303,22 @@ PrediCare-IA/
 │   ├── .env
 │   └── requirements.txt
 │
-└── machine-learning/
-    ├── data/
-    │   ├── raw/
-    │   └── processed/
-    │
-    ├── notebooks/
-    │   └── 01_exploration_dataset.ipynb
-    │
-    ├── models/
-    │   └── diabetes_model.joblib
-    │
-    └── src/
-        ├── train.py
-        └── predict.py
+├── machine-learning/
+│   ├── data/
+│   │   ├── raw/
+│   │   └── processed/
+│   │
+│   ├── notebooks/
+│   │   └── 01_exploration_dataset.ipynb
+│   │
+│   ├── models/
+│   │   └── diabetes_model.joblib
+│   │
+│   └── src/
+│       ├── train.py
+│       └── predict.py
+│
+└── README.md
 ```
 
 ---
@@ -311,9 +327,11 @@ PrediCare-IA/
 
 Le backend expose plusieurs endpoints pour gérer le processus d'analyse.
 
-Préfixe principal :
+**Préfixe principal :**
 
 `http://127.0.0.1:8000/api`
+
+### Endpoints disponibles
 
 | Méthode | Endpoint | Fonction |
 |---|---|---|
@@ -326,9 +344,9 @@ Préfixe principal :
 | POST | `/analyses/{donnees_id}` | Réalisation d'une analyse |
 | GET | `/analyses/historique/{donnees_id}` | Consultation de l'historique |
 
-Documentation interactive :
+**Documentation interactive :**
 
-`http://127.0.0.1:8000/docs`
+http://127.0.0.1:8000/docs
 
 ### Processus d'analyse
 
@@ -348,6 +366,8 @@ Le parcours principal de traitement est le suivant :
 
 ### Prérequis
 
+Avant de commencer, les outils suivants doivent être installés :
+
 - Python 3.x
 - Node.js et npm
 - Angular CLI
@@ -358,22 +378,25 @@ Le parcours principal de traitement est le suivant :
 ### 1. Cloner le projet
 
 ```bash
-git clone https://github.com/TON-UTILISATEUR/PrediCare-IA.git
-
-cd PrediCare-IA
+git clone https://github.com/Gael-RV/Pr-diCare-IA.git
+cd Pr-diCare-IA
 ```
-
-Remplacer `TON-UTILISATEUR` par le nom du compte GitHub propriétaire du dépôt.
 
 ### 2. Installer le backend
 
+Accéder au dossier backend :
+
 ```bash
 cd backend
+```
 
+Créer un environnement virtuel :
+
+```bash
 python -m venv .venv
 ```
 
-Sous Windows PowerShell :
+Sous Windows PowerShell, activer l'environnement :
 
 ```powershell
 .venv\Scripts\Activate.ps1
@@ -403,11 +426,15 @@ uvicorn app.main:app --reload
 
 Le backend sera accessible à l'adresse :
 
-`http://127.0.0.1:8000`
+http://127.0.0.1:8000
+
+La documentation interactive sera disponible sur :
+
+http://127.0.0.1:8000/docs
 
 ### 3. Installer le frontend
 
-Ouvrir un nouveau terminal :
+Ouvrir un nouveau terminal et accéder au dossier frontend :
 
 ```bash
 cd frontend/predicare-frontend
@@ -427,17 +454,22 @@ ng serve -o
 
 Le frontend sera accessible à l'adresse :
 
-`http://localhost:4200`
+http://localhost:4200
 
 ### 4. Machine Learning
 
-Le dossier `machine-learning` contient les notebooks d'exploration, les scripts d'entraînement et de prédiction ainsi que le modèle sauvegardé.
+Le dossier `machine-learning` contient :
+
+- Les notebooks d'exploration.
+- Les scripts d'entraînement.
+- Les scripts de prédiction.
+- Les datasets utilisés.
+- Le modèle sauvegardé.
 
 Pour réentraîner le modèle :
 
 ```bash
 cd machine-learning
-
 python src/train.py
 ```
 
@@ -455,25 +487,3 @@ PrédiCare IA est un projet académique et expérimental.
 - Une prédiction positive ou négative ne constitue pas un diagnostic médical.
 - Le modèle a été entraîné sur un dataset public et enrichi avec des données synthétiques.
 - Les performances mesurées sur ce dataset ne garantissent pas les mêmes résultats sur des populations réelles.
-- Le système n'a pas fait l'objet d'une validation clinique.
-
-**Les résultats doivent être interprétés avec prudence et ne doivent pas servir seuls à prendre une décision médicale.**
-
----
-
-## 🔮 Évolutions possibles
-
-Les évolutions envisageables comprennent :
-
-- Amélioration de la qualité de l'extraction documentaire.
-- Enrichissement et validation du dataset.
-- Évaluation sur des données indépendantes.
-- Ajout d'explications sur les facteurs influençant les estimations.
-- Amélioration du suivi et de la visualisation des analyses.
-- Renforcement de la sécurité et de la confidentialité des données.
-
----
-
-
-**PrédiCare IA — De l'extraction des données médicales à l'estimation statistique du diabète.**#   P r - d i C a r e - I A  
- 
